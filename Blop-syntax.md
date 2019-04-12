@@ -110,9 +110,30 @@ def button(number) {
 }
 ```
 
+### Virtual DOM Components
+
+A component is simply a function that receive an attributes object as a first parameter, and the node children as a second parameter.
+For this function to recognised by _blop_ as a component you need to capitalise it.
+
+```javascript
+def Button(attributes, children) {
+  <button class=attributes.class>children</button>
+}
+
+Link = (attributes, children) => <a href=attributes.href>children</a>
+
+def index(state) {
+  href = 'http://www.google.com'
+  <div>
+    <Button class='btn'>'Index page'</Button>
+    <Link href>'google.com'</Link>
+  </div>
+}
+```
+
 ### Virtual DOM Event
 
-Events on Virtual DOM can be use by using the _on_ attribute
+Events on Virtual DOM can be used by using the _on_ attribute
 
 ```javascript
 def ChangeInput(attributes, children) {
@@ -136,29 +157,6 @@ def index(state) {
   <ChangeInput label value change></ChangeInput>
 }
 ```
-
- 
-### Virtual DOM Components
-
-A component is simply a function that receive an attributes object as a first parameter, and the node children as a second parameter.
-For this function to recognised by _blop_ as a component you need to capitalise it.
-
-```javascript
-def Button(attributes, children) {
-  <button class=attributes.class>children</button>
-}
-
-Link = (attributes, children) => <a href=attributes.href>children</a>
-
-def index(state) {
-  href = 'http://www.google.com'
-  <div>
-    <Button class='btn'>'Index page'</Button>
-    <Link href>'google.com'</Link>
-  </div>
-}
-```
-
 
 ### Virtual DOM Hooks
 
