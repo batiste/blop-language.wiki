@@ -20,22 +20,38 @@ import 'webpack-dev-middleware' as middleware
 import 'express'
 ```
 
+## Condition syntax
+
+```javascript
+import <name> from <file>
+import { <name>:<rename>[, <name>:<rename>]* } from <file>
+import <file> as <name>
+import <file>
+```
+
 ## Function syntax
 
 Grammar
 
 ```javascript
-async? def name? (<parameters>)annotation? { <statements> }
-async? (<parameters>)annotation? => { <statements> }
-async? (<parameters>)annotation? => <expression>
+if <expression> { <statements> }
+if <expression> { <statements> } else { <statements> }
+if <expression> { <statements> } elseif <expression> { <statements> }
+if <expression> { <statements> } elseif <expression> { <statements> } else { <statements> }
 ```
 
 Examples
 
 ```javascript
-def dogPageHandler(params, state) {}
-async def memePageHandler(params, state) {}
-(a, b): number => a + b
+def index(state)
+  if state.page == 'dog' {
+    <DogPage state=state></DogPage>
+  } elseif state.page == 'meme' {
+    <MemePage state=state></MemePage>
+  } else {
+    <span>'No pages'</span>
+  }
+}
 ```
 
 ## Virtual DOM statements
