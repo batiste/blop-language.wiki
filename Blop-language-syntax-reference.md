@@ -85,7 +85,7 @@ def index(state)
 ## Strings
 
 String can be delimited with ", ', or ` and are all functionally equivalent. String contatenation
-is achieved by simply sticking the string against the value.
+is achieved by simply sticking the string together around an expression.
 
 ```javascript
 whitespace = " "
@@ -169,8 +169,8 @@ def button(number) {
 
 ### Virtual DOM Components
 
-A component is simply a function that receive an attributes object as a first parameter, and the node children as a second parameter.
-For this function to recognised by _blop_ as a component you need to capitalise it.
+A component is simply a function that receive an attributes object as a first parameter, and its children as a second parameter.
+For this function to be recognised by _blop_ as a component you need to capitalise it.
 
 ```javascript
 def Button(attributes, children) {
@@ -197,7 +197,7 @@ def ChangeInput(attributes, children) {
   { change, value, label } = attributes
   // virtual nodes can be assigned to variables
   input = <input
-    on={ change: (e) => change(e, input.elm.value) }
+    on={ change: (event) => change(event, input.elm) }
     type="text" value />
   <label>
     = label
@@ -208,8 +208,8 @@ def ChangeInput(attributes, children) {
 def index(state) {
   label = 'url'
   value = 'http://example.com'
-  change = (e, v) => {
-    console.log(e.target.value, v) // 2 equivalent way to get the changed value
+  change = (event, dom) => {
+    console.log(event.target.value, dom.value) // 2 equivalent ways to get the changed value
   }
   <ChangeInput label value change></ChangeInput>
 }
@@ -217,8 +217,9 @@ def index(state) {
 
 ### Virtual DOM Hooks
 
-Blop offers the snabbdom hooks https://github.com/snabbdom/snabbdom#hooks
-Those hooks can be attached to any virtual node (but not on a component)
+Blop uses the snabbdom hooks https://github.com/snabbdom/snabbdom#hooks that allows you to deal
+with the lifecycle of a component or a DOM node.
+Those hooks can be attached to any virtual DOM node. They cannot be attached to a component as those are just functions after all and therefor don't manifest as virtual DOM nodes themselves.
 
 ```javascript
 def FocusedInput(attributes, children) {
