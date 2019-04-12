@@ -89,7 +89,7 @@ is achieved by simply sticking the string against the value.
 
 ```javascript
 whitespace = " "
-'hello'whitespace`world`
+console.log('hello'whitespace`world`) // output hello world
 ```
 
 ## Other structure
@@ -105,6 +105,7 @@ class ExampleClass {
   def dangerous(id) {
     try {
       response = await fetch(`https://heloo`id``)
+      response.data.replace(/abc/g, 'cdf')
     } catch e {
       console.log(e)
     }
