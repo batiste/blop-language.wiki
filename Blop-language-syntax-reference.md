@@ -193,7 +193,7 @@ You could have used _Button_ as a function and it would completely equivalent
 ```javascript
 def index(state) {
   <div>
-    = Button({class='btn'}, ['Index page'])
+    = Button({ class: 'btn' }, ['Index page'])
   </div>
 }
 ```
