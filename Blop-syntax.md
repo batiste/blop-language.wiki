@@ -2,7 +2,7 @@
 
 ## Import syntax
 
-Grammar
+### Grammar
 
 ```javascript
 import <name> from <file>
@@ -11,7 +11,7 @@ import <file> as <name>
 import <file>
 ```
 
-Examples
+### Examples
 
 ```javascript
 import Index from './index.blop'
@@ -31,7 +31,7 @@ import <file>
 
 ## Function syntax
 
-Grammar
+### Grammar
 
 ```javascript
 if <expression> { <statements> }
@@ -40,7 +40,7 @@ if <expression> { <statements> } elseif <expression> { <statements> }
 if <expression> { <statements> } elseif <expression> { <statements> } else { <statements> }
 ```
 
-Examples
+### Examples
 
 ```javascript
 def index(state)
@@ -56,7 +56,7 @@ def index(state)
 
 ## Virtual DOM statements
 
-Grammar
+### Grammar
 
 ```javascript
 <name <attributes>/>
@@ -64,7 +64,7 @@ Grammar
 <name <attributes>><expression></name>
 ```
 
-Examples
+### Examples
 
 Virtual DOM expression need to be declared inside a function
 
