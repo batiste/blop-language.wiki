@@ -110,4 +110,23 @@ def button(number) {
 }
 ```
 
+### Virtual DOM Components
+
+If you capitalise a function, you can use it as a Component within the virtual DOM. A component
+receive the attributes in an object as a first parameter, and the node children as a second parameter.
+
+```javascript
+def Button(attributes, children) {
+  <button class=attributes.class>children</button>
+}
+
+def index() {
+  <div>
+    <Button class='btn'>'Index page'</Button>
+  </div>
+}
+```
+
+
+
 
