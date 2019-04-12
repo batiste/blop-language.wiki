@@ -30,7 +30,7 @@ async? (<parameters>)annotation? => { <statements> }
 async? (<parameters>)annotation? => <expression>
 ```
 
-## Examples
+### Examples
 
 ```javascript
 def dogPageHandler(params, state) {}
