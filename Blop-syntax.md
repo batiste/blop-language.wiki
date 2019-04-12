@@ -116,20 +116,24 @@ Events on Virtual DOM can be use by using the _on_ attribute
 
 ```javascript
 def ChangeInput(attributes, children) {
+  { change, value, label } = attributes
+  // virtual nodes can be assigned to variables
+  input = <input
+    on={ change: (e) => change(e, input.elm.value) }
+    type="text" value />
   <label>
-    = attributes.label
-    <input on={ attributes.change }
-      type="text" value=attributes.value />
+    = label
+    = input
   </label>
 }
 
 def index(state) {
   label = 'url'
   value = 'http://example.com'
-  change = () => {}
-  <div>
-    <ChangeInput label value change></ChangeInput>
-  </div>
+  change = (e, v) => {
+    console.log(e.target.value, v) // 2 equivalent way to get the changed value
+  }
+  <ChangeInput label value change></ChangeInput>
 }
 ```
 
