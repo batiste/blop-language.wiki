@@ -188,6 +188,16 @@ def index(state) {
 }
 ```
 
+You could have used _Button_ as a function and it would completely equivalent
+
+```javascript
+def index(state) {
+  <div>
+    = Button({class='btn'}, ['Index page'])
+  </div>
+}
+```
+
 ### Virtual DOM Event
 
 Events on Virtual DOM can be used by using the _on_ attribute
