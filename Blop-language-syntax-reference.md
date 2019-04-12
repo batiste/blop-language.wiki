@@ -84,7 +84,7 @@ def index(state)
 ```
 ## Strings
 
-String can be delimited with ", ', or ` and are all functionally equivalent. String contatenation
+Strings can be delimited with ", ', or ` and are all functionally equivalent. String concatenation
 is achieved by simply sticking the string together around an expression.
 
 ```javascript
@@ -94,7 +94,7 @@ console.log('hello'whitespace`world`) // output hello world
 
 ## Other structure
 
-Try catch, object literal, array literal, classes, regexp, are all very similar to ES6
+Try catch, object literal, array literal, classes, regular expressions, are all very similar to ES6
 
 ```javascript
 class ExampleClass {
@@ -132,7 +132,7 @@ With %attributes% being
 
 ### Examples
 
-Virtual DOM expression need to be declared inside a function
+Virtual DOM statements need to be declared inside a function
 
 ```javascript
 def button(label) {
@@ -142,7 +142,7 @@ def button(label) {
 }
 ```
 
-You can output string nodes by using the assignment syntax 
+You can output string nodes by using the assignment syntax _=_
 
 ```javascript
 def button(name) {
@@ -161,7 +161,8 @@ def button(number) {
     if number > 100 {
       = "Big number "
     } else {
-      <span>'small number'</span>
+      [1, 2, 3].forEach(
+        (index) => <span>'small number'</span>)
     }
   </button>
 }
@@ -169,8 +170,8 @@ def button(number) {
 
 ### Virtual DOM Components
 
-A component is simply a function that receive an attributes object as a first parameter, and its children as a second parameter.
-For this function to be recognised by _blop_ as a component you need to capitalise it.
+A component is simply a function all its attributes as a first parameter (object), and its children as a second parameter (list).
+For a function to be recognised by _blop_ as a component you need to capitalise its name.
 
 ```javascript
 def Button(attributes, children) {
@@ -218,8 +219,8 @@ def index(state) {
 ### Virtual DOM Hooks
 
 Blop uses the snabbdom hooks https://github.com/snabbdom/snabbdom#hooks that allows you to deal
-with the lifecycle of a component or a DOM node.
-Those hooks can be attached to any virtual DOM node. They cannot be attached to a component as those are just functions after all and therefor don't manifest as virtual DOM nodes themselves.
+with the lifecycle of your application.
+Those hooks can be attached to any virtual DOM node. However they cannot be attached to a component as those are just functions.
 
 ```javascript
 def FocusedInput(attributes, children) {
