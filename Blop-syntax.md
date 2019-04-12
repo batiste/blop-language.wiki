@@ -6,7 +6,7 @@
 
 ```javascript
 import <name> from <file>
-import { <name>:<rename>[, <name>:<rename>]* } from <file>
+import { <name> [as <rename>]?[, <name>[as <rename>]?]* } from <file>
 import <file> as <name>
 import <file>
 ```
@@ -15,7 +15,7 @@ import <file>
 
 ```javascript
 import Index from './index.blop'
-import { createRouter, createRoute } from './routing.blop'
+import { createRouter, createRoute as something } from './routing.blop'
 import 'webpack-dev-middleware' as middleware
 import 'express'
 ```
