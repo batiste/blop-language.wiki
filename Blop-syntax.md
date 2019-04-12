@@ -25,10 +25,11 @@ import 'express'
 Grammar
 
 ```javascript
-async? def name? (<parameters>)annotation? { <function-body> }
-async? (<parameters>)annotation? => { <function-body> }
+async? def name? (<parameters>)annotation? { <statements> }
+async? (<parameters>)annotation? => { <statements> }
 async? (<parameters>)annotation? => <expression>
 ```
+
 Examples
 
 ```javascript
@@ -36,3 +37,52 @@ def dogPageHandler(params, state) {}
 async def memePageHandler(params, state) {}
 (a, b): number => a + b
 ```
+
+## Virtual DOM statements
+
+Grammar
+
+```javascript
+<name <attributes>/>
+<name <attributes>><statements></name>
+<name <attributes>><expression></name>
+```
+
+Examples
+
+Virtual DOM expression need to be declared inside a function
+
+```javascript
+def button(label) {
+  <div class="col">
+    <button class="btn" on={ click: alert("oki") }>label</button>
+  </div>
+}
+```
+
+Outputing string nodes
+
+```javascript
+def button(name) {
+  <button class="btn">
+    = "Our nice button is named: "
+    = name
+  </button>
+}
+```
+
+Inluding statements
+
+```javascript
+def button(number) {
+  <button class="btn">
+    if number > 100 {
+      = "Big number "
+    } else {
+      <span>'small number'</span>
+    }
+  </button>
+}
+```
+
+
