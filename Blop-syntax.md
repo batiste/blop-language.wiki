@@ -22,15 +22,6 @@ import 'express'
 
 ## Condition syntax
 
-```javascript
-import <name> from <file>
-import { <name>:<rename>[, <name>:<rename>]* } from <file>
-import <file> as <name>
-import <file>
-```
-
-## Function syntax
-
 ### Grammar
 
 ```javascript
