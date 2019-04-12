@@ -5,10 +5,10 @@
 ### Grammar
 
 ```javascript
-import <name> from <file>
-import { <name> [as <rename>]?[, <name>[as <rename>]?]* } from <file>
-import <file> as <name>
-import <file>
+import %name% from %file%
+import { %name%[ as %rename%]?[, %name%[ as %rename%]?]* } from %file%
+import %file% as %name%
+import %file%
 ```
 
 ### Examples
@@ -25,17 +25,37 @@ import 'express'
 ### Grammar
 
 ```javascript
-async? def name? (<parameters>)annotation? { <statements> }
-async? (<parameters>)annotation? => { <statements> }
-async? (<parameters>)annotation? => <expression>
+async? def name? (%parameters%)[:%annotation%]? { %statements% }
+async? (%parameters%)[:%annotation%]? => { %statements% }
+async? (%parameters%)[:%annotation%]? => %expression%
 ```
 
 ### Examples
 
 ```javascript
-def dogPageHandler(params, state) {}
+def simple() {}
+def dogPageHandler(params, state): string {}
 async def memePageHandler(params, state) {}
 (a, b): number => a + b
+```
+
+## Loop syntax
+
+```javascript
+for %value% in %expression%[:%annotation%]? { %statements% }
+for %key%, %value% in %expression%[:%annotation%]? { %statements% }
+while %expression% { %statements% }
+```
+
+### Examples
+
+```javascript
+for index, dog in doglist:array {
+  console.log(dog, index)
+}
+while true {
+  console.log('infinite loop')
+}
 ```
 
 ## Condition syntax
@@ -43,10 +63,10 @@ async def memePageHandler(params, state) {}
 ### Grammar
 
 ```javascript
-if <expression> { <statements> }
-if <expression> { <statements> } else { <statements> }
-if <expression> { <statements> } elseif <expression> { <statements> }
-if <expression> { <statements> } elseif <expression> { <statements> } else { <statements> }
+if %expression% { %statements> }
+if %expression% { %statements> } else { %statements% }
+if %expression% { %statements> } elseif %expression% { %statements% }
+if %expression% { %statements> } elseif %expression% { %statements% } else { %statements% }
 ```
 
 ### Examples
@@ -68,9 +88,16 @@ def index(state)
 ### Grammar
 
 ```javascript
-<name <attributes>/>
-<name <attributes>><statements></name>
-<name <attributes>><expression></name>
+<name[%attributes%]*/>
+<name[%attributes%]*>%statements%</name>
+<name[%attributes%]*>%expression%</name>
+```
+
+With %attributes% being
+
+```javascript
+%whitespaces% %name%=%expression%
+%whitespaces% %name%
 ```
 
 ### Examples
