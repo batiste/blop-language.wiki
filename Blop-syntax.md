@@ -20,6 +20,24 @@ import 'webpack-dev-middleware' as middleware
 import 'express'
 ```
 
+## Function syntax
+
+### Grammar
+
+```javascript
+async? def name? (<parameters>)annotation? { <statements> }
+async? (<parameters>)annotation? => { <statements> }
+async? (<parameters>)annotation? => <expression>
+```
+
+## Examples
+
+```javascript
+def dogPageHandler(params, state) {}
+async def memePageHandler(params, state) {}
+(a, b): number => a + b
+```
+
 ## Condition syntax
 
 ### Grammar
