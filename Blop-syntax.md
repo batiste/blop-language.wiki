@@ -112,17 +112,21 @@ def button(number) {
 
 ### Virtual DOM Components
 
-If you capitalise a function, you can use it as a Component within the virtual DOM. A component
-receive the attributes in an object as a first parameter, and the node children as a second parameter.
+A component is simply a function that receive an attributes object as a first parameter, and the node children as a second parameter.
+For this function to recognised by _blop_ as a component you need to capitalise it.
 
 ```javascript
 def Button(attributes, children) {
   <button class=attributes.class>children</button>
 }
 
-def index() {
+Link = (attributes, children) => <a href=attributes.href>children</a>
+
+def index(state) {
+  href = 'http://www.google.com'
   <div>
     <Button class='btn'>'Index page'</Button>
+    <Link href>'google.com'</Link>
   </div>
 }
 ```
