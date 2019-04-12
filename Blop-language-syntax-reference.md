@@ -1,4 +1,3 @@
-# Blop language syntax
 
 ## Import syntax
 
