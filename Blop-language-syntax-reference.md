@@ -169,7 +169,7 @@ def button(number) {
 
 ### Virtual DOM Components
 
-A component is simply a function all its attributes as a first parameter (object), and its children as a second parameter (list).
+A component is simply a function with a special signature. It will receive all its attributes as a first parameter (object), and all its children as a second parameter (list).
 For a function to be recognised by _blop_ as a component you need to capitalise its name.
 
 ```javascript
