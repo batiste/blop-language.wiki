@@ -60,7 +60,7 @@ def button(label) {
 }
 ```
 
-Outputing string nodes
+You can output string nodes by using the assignment syntax 
 
 ```javascript
 def button(name) {
@@ -71,7 +71,7 @@ def button(name) {
 }
 ```
 
-Inluding statements
+You can mix any statements of the language inside your virtual nodes (conditional, loops, other functions, other virtual nodes functions)
 
 ```javascript
 def button(number) {
