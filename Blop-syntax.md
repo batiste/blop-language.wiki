@@ -132,5 +132,36 @@ def index(state) {
 ```
 
 
+### Virtual DOM Hooks
+
+Blop offers the snabbdom hooks https://github.com/snabbdom/snabbdom#hooks
+Those hooks can be attached to any virtual node (but not on a component)
+
+```javascript
+def FocusedInput(attributes, children) {
+  hooks = {
+    insert: (vnode) => {
+      vnode.elm.focus()
+      vnode.elm.select()
+    }
+  }
+  <label>
+    = children
+    = ': '
+    <input hooks
+      type="text" value=attributes.value />
+  </label>
+}
+
+def InputPage(attributes) {
+  <div>
+    <FocusedInput value="something">'Your name'</FocusedInput>
+  </div>
+}
+```
+
+
+
+
 
 
