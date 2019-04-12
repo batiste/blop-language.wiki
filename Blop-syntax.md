@@ -110,6 +110,30 @@ def button(number) {
 }
 ```
 
+### Virtual DOM Event
+
+Events on Virtual DOM can be use by using the _on_ attribute
+
+```javascript
+def ChangeInput(attributes, children) {
+  <label>
+    = attributes.label
+    <input on={ attributes.change }
+      type="text" value=attributes.value />
+  </label>
+}
+
+def index(state) {
+  label = 'url'
+  value = 'http://example.com'
+  change = () => {}
+  <div>
+    <ChangeInput label value change></ChangeInput>
+  </div>
+}
+```
+
+ 
 ### Virtual DOM Components
 
 A component is simply a function that receive an attributes object as a first parameter, and the node children as a second parameter.
