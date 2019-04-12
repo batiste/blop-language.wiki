@@ -1,2 +1,0 @@
-# Blop language documentation
-
