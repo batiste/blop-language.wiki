@@ -82,6 +82,35 @@ def index(state)
   }
 }
 ```
+## Strings
+
+String can be delimited with ", ', or ` and are all functionally equivalent. String contatenation
+is achieved by simply sticking the string against the value.
+
+```javascript
+whitespace = " "
+'hello'whitespace`world`
+```
+
+## Other structure
+
+Try catch, object literal, array literal, classes, regexp, are all very similar to ES6
+
+```javascript
+class ExampleClass {
+  def constructor(something=false) {
+    this.routes = [1, 2, 3]
+    this.state = { hello: 1, world: 2 }
+  }
+  def dangerous(id) {
+    try {
+      response = await fetch(`https://heloo`id``)
+    } catch e {
+      console.log(e)
+    }
+  }
+}
+```
 
 ## Virtual DOM statements
 
