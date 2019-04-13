@@ -119,7 +119,7 @@ class ExampleClass {
     this.routes = [1, 2, 3]
     this.state = { hello: 1, world: 2 }
   }
-  def dangerous(id) {
+  async def dangerous(id) {
     try {
       response = await fetch(`https://heloo`id``)
       response.data.replace(/abc/g, 'cdf')
