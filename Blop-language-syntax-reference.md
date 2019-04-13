@@ -19,6 +19,17 @@ import 'webpack-dev-middleware' as middleware
 import 'express'
 ```
 
+## Variables creation and assignment
+
+Variable are simply declared Python style. Variables are hoisted at the top of the current function or module scope and will all be compiled as `let` variables.
+
+```javascript
+index = 1
+{ x, y, z as depth } = { x: 1, y: 2, z: 100.0 }
+depth = index       // reassigning a variable will trigger an error
+depth := depth + 1  // to avoid the error use the explicit reassign operator :=
+```
+
 ## Function syntax
 
 ### Grammar
