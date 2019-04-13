@@ -1,5 +1,8 @@
 
-To install an example project for the Blop language with SSR, express and webpack properly setup follow those instructions:
+This repository host an example project that uses express server, webpack, and setup an Server Side Rendering system using the Blop language:
+https://github.com/batiste/blop-example-project
+
+To install this project you can follow those instructions:
 
 ```
 git clone git@github.com:batiste/blop-example-project.git
