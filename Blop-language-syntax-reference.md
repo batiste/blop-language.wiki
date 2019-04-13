@@ -150,20 +150,25 @@ With %attributes% being
 
 ### Examples
 
-Virtual DOM statements need to be declared inside a function
+Virtual DOM statements need to be declared inside a function. A function with a virtual
+DOM statement will automatically return a virtual DOM tree when executed. It is expected
+that there is always a root virtual DOM statement that contains all the children. As the root virtual
+is in effect a return statement the code that comes after it will never be executed.
 
 ```javascript
 def button(label) {
   <div class="col">
     <button class="btn" on={ click: alert("oki") }>label</button>
   </div>
+  // any code after this point will not be executed.
 }
 ```
 
 You can output string nodes, or other virtual node by using the assignment syntax _=_
 
 ```javascript
-cat = <img src="cat.png"/>
+cat = <img src="cat.png"/> // this is a virtual DOM expression
+
 def button(name) {
   <button class="btn">
     = cat
