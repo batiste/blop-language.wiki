@@ -160,11 +160,13 @@ def button(label) {
 }
 ```
 
-You can output string nodes by using the assignment syntax _=_
+You can output string nodes, or other virtual node by using the assignment syntax _=_
 
 ```javascript
+cat = <img src="cat.png"/>
 def button(name) {
   <button class="btn">
+    = cat
     = "Our nice button is named: "
     = name
   </button>
