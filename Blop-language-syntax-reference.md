@@ -24,7 +24,7 @@ import 'express'
 ### Grammar
 
 ```javascript
-async? def name? (%parameters%)[:%annotation%]? { %statements% }
+async? def %name%? (%parameters%)[:%annotation%]? { %statements% }
 async? (%parameters%)[:%annotation%]? => { %statements% }
 async? (%parameters%)[:%annotation%]? => %expression%
 ```
@@ -62,10 +62,10 @@ while true {
 ### Grammar
 
 ```javascript
-if %expression% { %statements> }
-if %expression% { %statements> } else { %statements% }
-if %expression% { %statements> } elseif %expression% { %statements% }
-if %expression% { %statements> } elseif %expression% { %statements% } else { %statements% }
+if %expression% { %statements% }
+if %expression% { %statements% } else { %statements% }
+if %expression% { %statements% } elseif %expression% { %statements% }
+if %expression% { %statements% } elseif %expression% { %statements% } else { %statements% }
 ```
 
 ### Examples
