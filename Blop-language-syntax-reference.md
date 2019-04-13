@@ -32,10 +32,13 @@ async? (%parameters%)[:%annotation%]? => %expression%
 ### Examples
 
 ```javascript
-def simple() {}
+def greet(name='John Doe') {
+  return `Hello `name`` 
+}
 def dogPageHandler(params, state): string {}
 async def memePageHandler(params, state) {}
 (a, b): number => a + b
+pow = (a) => a * a
 ```
 
 ## Loop syntax
