@@ -53,6 +53,9 @@ while %expression% { %statements% }
 ### Examples
 
 ```javascript
+for pet in petList {
+  console.log(pet)
+}
 for index, dog in doglist:array {
   console.log(dog, index)
 }
@@ -97,7 +100,7 @@ console.log('hello'whitespace`world`) // output hello world
 
 ## Other structure
 
-Try catch, object literal, array literal, classes, regular expressions, are all very similar to ES6
+Try catch, object literal, array literal, classes, object creation, regular expressions, errors, object destructuring, are all equivalent or similar to ES6
 
 ```javascript
 class ExampleClass {
@@ -111,6 +114,7 @@ class ExampleClass {
       response.data.replace(/abc/g, 'cdf')
     } catch e {
       console.log(e)
+      throw new Error('API failure')
     }
   }
 }
