@@ -1,6 +1,5 @@
 
-This repository host an example project that uses express server, webpack, and setup an Server Side Rendering system using the Blop language:
-https://github.com/batiste/blop-example-project
+[This repository host an example project](https://github.com/batiste/blop-example-project) that uses express server, webpack, and setup an Server Side Rendering system using the Blop language:
 
 To install this project you can follow those instructions:
 
