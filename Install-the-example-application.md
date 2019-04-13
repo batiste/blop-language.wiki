@@ -3,7 +3,7 @@ To install an example project for the Blop language with SSR, express and webpac
 
 ```
 git clone git@github.com:batiste/blop-example-project.git
-cd blop-example-project/
+cd blop-example-project/ && npm install
 npm start
 open http://localhost:3000
 ```
