@@ -151,7 +151,7 @@ With %attributes% being
 ### Examples
 
 Virtual DOM statements need to be declared inside a function. A function with a virtual
-DOM statement will automatically return a virtual DOM tree when executed. There should be only a single root virtual DOM statement that contains all the children. As the root virtual
+DOM statement will automatically return a virtual DOM tree when executed. There should only be a single root virtual DOM statement by function that contains all the children. As the root virtual
 is in effect a return statement the code that comes after it will never be executed.
 
 ```javascript
