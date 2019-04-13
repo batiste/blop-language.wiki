@@ -89,7 +89,7 @@ if %expression% { %statements% } elseif %expression% { %statements% } else { %st
 ### Examples
 
 ```javascript
-def index(state)
+def index(state) {
   if state.page == 'dog' {
     <DogPage state=state></DogPage>
   } elseif state.page == 'meme' {
@@ -151,8 +151,7 @@ With %attributes% being
 ### Examples
 
 Virtual DOM statements need to be declared inside a function. A function with a virtual
-DOM statement will automatically return a virtual DOM tree when executed. It is expected
-that there is always a root virtual DOM statement that contains all the children. As the root virtual
+DOM statement will automatically return a virtual DOM tree when executed. There should be only a single root virtual DOM statement that contains all the children. As the root virtual
 is in effect a return statement the code that comes after it will never be executed.
 
 ```javascript
@@ -164,7 +163,21 @@ def button(label) {
 }
 ```
 
-You can output string nodes, or other virtual node by using the assignment syntax _=_
+You are allowed to have several virtual DOM root in a function if you use conditionals
+
+```javascript
+def index(state) {
+  if state.page == 'dog' {
+    <span>'DOG'</span>
+  } else {
+    <span>'CATS'</span>
+  }
+}
+```
+
+You can output string nodes, or other virtual node by using the assignment syntax _=_.
+You can also assign virtual DOM to variables. In this case they are not statements anymore and
+can be declared outside of a function scope.
 
 ```javascript
 cat = <img src="cat.png"/> // this is a virtual DOM expression
