@@ -1,6 +1,6 @@
 ## What are Blop Components?
 
-Blop are simple functions. Those function can be used like pseudo HTML Element inside another function:
+Blop Component are simple functions. Those function can be used like pseudo HTML Element inside another function:
 
 ```javascript
 Input = (attributes, children) => {
