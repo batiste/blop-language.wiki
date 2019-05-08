@@ -3,7 +3,7 @@
 Blop Components are simple functions. Those functions can be used like pseudo HTML Element inside other functions:
 
 ```javascript
-Input = (attributes, children) => {
+Input = (attributes, children, node) => {
   <label>
     = attributes.label
     <input name=attributes.name value=attributes.value
@@ -11,7 +11,7 @@ Input = (attributes, children) => {
   </label>
 }
 
-LoginForm = (attribues) => {
+LoginForm = (attributes, children, node) => {
   <form>
     <Input label='Username' name='username' value='' />
     <Input label='Password' name='password' type='password' value='' />
@@ -19,23 +19,22 @@ LoginForm = (attribues) => {
 }
 ```
 
-The `Input` function is regonised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
+The `Input` function is recognised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
 
- 1. The first parameter is an object which properties are the attributes of the pseudo HTML element
- 2. The second parameter is the list of children of this element (empty if the element is an orphan)
+ 1. The 1st parameter is an object which properties are the attributes of the pseudo HTML element.
+ 2. The 2nd parameter is the list of children of this element (empty if the element is an orphan).
+ 3. The 3rd parameter give access to certain runtime functions specific to this Component.
 
 ## Component State
 
 If you need one this component to retain some internal you can store it globally, or on of this attributes.
-But if you don't mind losing the state in case of a page reload there is an easier way with the `setState` function:
+But if you don't mind losing the state when the component is destroyed you can use the `setState` function:
 
-Signature: `function useState(initial: any): { value: any, setState: Function }`
+Signature: `node.useState(name: string, initial: any): { value: any, setState: Function }`
 
 ```javascript
-import { useState } from 'blop'
-
-Counter = (attributes, children) => {
-  { value as counter, setState } = useState(0)
+Counter = (attributes, children, node) => {
+  { value as counter, setState } = node.useState('counter', 0)
   increase = () => setState(counter + 1)
   decrease = () => setState(counter - 1)
   <div>
@@ -52,19 +51,16 @@ Blop runtime will store this state internally and will set it back up correctly 
 
 The `useContext` function setup a way for a component to communicate values down to its own children.
 
-Signature: `function useContext(name: string): { value: any, setContext: Function }`
+Signature: `node.useContext(name: string, initialValue: any): { value: any, setContext: Function }`
 
 ```javascript
-import { useContext } from 'blop'
-
-ContextConsumer = (attributes, children) => {
-  { value } = useContext('specialNumber')
+ContextConsumer = (attributes, children, node) => {
+  { value } = node.useContext('specialNumber')
   <p>value</p>
 }
 
-ContextHolder = (attributes) => {
-  { setContext } = useContext('specialNumber')
-  setContext(Math.random())
+ContextHolder = (attributes, children, node) => {
+  { setContext } = node.useContext('specialNumber', Math.random())
   changeValue = () => setContext(Math.random())
   <div>
     <ContextConsumer />
