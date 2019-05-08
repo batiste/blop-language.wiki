@@ -1,6 +1,6 @@
 ## What are Blop Components?
 
-Blop Component are simple functions. Those function can be used like pseudo HTML Element inside another function:
+Blop Components are simple functions. Those functions can be used like pseudo HTML Element inside other functions:
 
 ```javascript
 Input = (attributes, children) => {
@@ -19,7 +19,7 @@ LoginForm = (attribues) => {
 }
 ```
 
-The `Input` function is accepted by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
+The `Input` function is regonised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
 
  1. The first parameter is an object which properties are the attributes of the pseudo HTML element
  2. The second parameter is the list of children of this element (empty if the element is an orphan)
@@ -46,7 +46,7 @@ Counter = (attributes, children) => {
 }
 ```
 
-Blop runtime will store this state internally and will set ip back correctly next time the Component is called. Calling `setState` trigger a partial re-render of the Component itself.
+Blop runtime will store this state internally and will set it back up correctly next time the Component is called. Calling `setState` trigger a partial re-render of the Component itself.
 
 ## Component Context
 
