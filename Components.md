@@ -19,7 +19,7 @@ LoginForm = (attribues) => {
 }
 ```
 
-The `Input` function is accepted by Blop as a special function because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
+The `Input` function is accepted by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
 
  1. The first parameter is an object which properties are the attributes of the pseudo HTML element
  2. The second parameter is the list of children of this element (empty if the element is an orphan)
