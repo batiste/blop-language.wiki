@@ -6,7 +6,8 @@ Blop are simple functions. Those function can be used as they were pseudo HTML E
 Input = (attributes, children) => {
   <label>
     = attributes.label
-    <input name=attributes.name type=attributes.type || "text" value=attributes.value />
+    <input name=attributes.name value=attributes.value
+       type=attributes.type || "text" />
   </label>
 }
 
@@ -20,15 +21,19 @@ LoginForm = (attribues) => {
 
 The `Input` function is accepted by Blop as a special function because its name is capitalised. Behind the scene Blop will call the `Input` function passing 2 parameters:
 
- 1. Attributes which are the named expressions inside the pseudo HTML attributes
- 1. The list of children of this element (empty if the element is an orphan)
+ 1. The first parameter is an object which properties are the attributes of the pseudo HTML element
+ 2. The second parameter is the list of children of this element (empty if the element is an orphan)
 
-## State
+## Component State
 
 If you need one this component to retain some internal you can store it globally, or on of this attributes.
 But if you don't mind losing the state in case of a page reload there is an easier way with the `setState` function:
 
+Signature: `function useState(initial: any): { value: any, setState: Function }`
+
 ```javascript
+import { useState } from 'blop'
+
 Counter = (attributes, children) => {
   { value as counter, setState } = useState(0)
   increase = () => setState(counter + 1)
@@ -43,6 +48,32 @@ Counter = (attributes, children) => {
 
 Blop runtime will store this state internally and will set ip back correctly next time the Component is called. Calling `setState` trigger a partial re-render of the Component itself.
 
-## Context
+## Component Context
 
-TBD
+The `useContext` function setup a way for a component to communicate values down to its own children.
+
+Signature: `function useContext(name: string): { value: any, setContext: Function }`
+
+```javascript
+import { useContext } from 'blop'
+
+ContextConsumer = (attributes, children) => {
+  { value } = useContext('specialNumber')
+  <p>value</p>
+}
+
+ContextHolder = (attributes) => {
+  { setContext } = useContext('specialNumber')
+  setContext(Math.random())
+  changeValue = () => setContext(Math.random())
+  <div>
+    <ContextConsumer />
+    <button on={ click: changeValue }>'Change value of the context'</button>
+  </div>
+}
+```
+
+`useContext` allow you to pass values down the tree while still being segregated hierarchically.
+Changing a context value in a parent will trigger a re-render in the listening children components.
+
+Children passed down to a component as a second parameter will not have access its context. It is because those children are rendered/called in the parent Component before being passed down.
