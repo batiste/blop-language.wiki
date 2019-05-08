@@ -211,6 +211,8 @@ def button(number) {
 A component is simply a function with a special signature. It will receive all its attributes as a first parameter (object), and all its children as a second parameter (list).
 For a function to be recognised by _blop_ as a component you need to capitalise its name.
 
+[More specific information about Component](https://github.com/batiste/blop-language/wiki/Components)
+
 ```javascript
 def Button(attributes, children) {
   <button class=attributes.class>children</button>
