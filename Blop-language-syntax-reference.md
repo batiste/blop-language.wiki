@@ -64,10 +64,13 @@ while %expression% { %statements% }
 ### Examples
 
 ```javascript
+petList = ['cat', 'dog', 'goldfish']
+
 for pet in petList {
   console.log(pet)
 }
-for index, dog in doglist:array {
+// the array annotation indicate that Object.keys doesn't need to be used on petList 
+for index, dog in petList: array {
   console.log(dog, index)
 }
 while true {
