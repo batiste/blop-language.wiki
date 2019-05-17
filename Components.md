@@ -76,7 +76,7 @@ Children passed down to a component as a second parameter will not have access i
 
 ## Component lifecycle
 
-The `lifecycle` function open a way for a component access the lifecycle hooks of snabbdom. It is a similar effec to passing the `hooks` object to the first VDom in the Component.
+The `lifecycle` function offers a way for a component access the lifecycle hooks of snabbdom. It has a similar effect to passing the `hooks` object to the first VDOM node of the Component.
 
 Signature: `node.lifecycle({ insert: Function (vnode), remove: Function (vnode, callback), ... })`
 
