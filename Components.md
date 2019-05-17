@@ -119,3 +119,28 @@ ClickCounter = (attributes, children, node) => {
   <p hooks>counter</p>
 }
 ```
+
+Now imagine you don't have a hold on the a virtual DOM node because the rendering is delegated to another function
+
+```javascript
+renderClickCounter = (value) => <p>value</p>
+
+ClickCounter = (attributes, children, node) => {
+  { value as counter, setState, getState } = node.useState('counter', 0)
+  increase = () => {
+    // need to use getState here as counter value
+    // gets captured in increase and never changes
+    setState(getState() + 1)
+  }
+  node.lifecycle({
+    insert: (vnode) => document.addEventListener('click', increase),
+    remove: (vnode, removeCallback) => {
+      document.removeEventListener('click', increase)
+      removeCallback()
+    }
+  })
+  return renderClickCounter(counter)
+}
+```
+
+Here `node.lifecycle` is becomes handy has it will find the first virtual node return by renderClickCounter at runtime and attach the lifecycle hooks to it.
