@@ -73,3 +73,49 @@ ContextHolder = (attributes, children, node) => {
 Changing a context value in a parent will trigger a re-render in the listening children components.
 
 Children passed down to a component as a second parameter will not have access its context. It is because those children are rendered/called in the parent Component before being passed down.
+
+## Component lifecycle
+
+The `lifecycle` function open a way for a component access the lifecycle hooks of snabbdom. It is a similar effec to passing the `hooks` object to the first VDom in the Component.
+
+Signature: `node.lifecycle({ insert: Function (vnode), remove: Function (vnode, callback), ... })`
+
+```javascript
+ClickCounter = (attributes, children, node) => {
+  { value as counter, setState, getState } = node.useState('counter', 0)
+  increase = () => {
+    // need to use getState here as counter value
+    // gets captured in increase and never changes
+    setState(getState() + 1)
+  }
+  node.lifecycle({
+    insert: (vnode) => document.addEventListener('click', increase),
+    remove: (vnode, removeCallback) => {
+      document.removeEventListener('click', increase)
+      removeCallback()
+    }
+  })
+  <p>counter</p>
+}
+```
+
+It could have also been written
+
+```javascript
+ClickCounter = (attributes, children, node) => {
+  { value as counter, setState, getState } = node.useState('counter', 0)
+  increase = () => {
+    // need to use getState here as counter value
+    // gets captured in increase and never changes
+    setState(getState() + 1)
+  }
+  hooks = {
+    insert: (vnode) => document.addEventListener('click', increase),
+    remove: (vnode, removeCallback) => {
+      document.removeEventListener('click', increase)
+      removeCallback()
+    }
+  }
+  <p hooks>counter</p>
+}
+```
