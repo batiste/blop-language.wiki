@@ -74,11 +74,11 @@ Changing a context value in a parent will trigger a re-render in the listening c
 
 Children passed down to a component as a second parameter will not have access its context. It is because those children are rendered/called in the parent Component before being passed down.
 
-## Component lifecycle
+## Component Lifecycle
 
-The `lifecycle` function offers a way for a component access the lifecycle hooks of snabbdom. It has a similar effect to passing the `hooks` object to the first VDOM node of the Component.
+The `lifecycle` function offers a way for a component access [the lifecycle hooks of Snabbdom](https://github.com/snabbdom/snabbdom/#hooks). It has a similar effect to passing the `hooks` object to the first VDOM node of the Component.
 
-Signature: `node.lifecycle({ insert: Function (vnode), remove: Function (vnode, callback), ... })`
+Signature: `node.lifecycle({ init: Function (vnode), remove: Function (vnode, callback), ... })`
 
 ```javascript
 ClickCounter = (attributes, children, node) => {
@@ -143,4 +143,4 @@ ClickCounter = (attributes, children, node) => {
 }
 ```
 
-Here `node.lifecycle` is becomes handy has it will find the first virtual node return by renderClickCounter at runtime and attach the lifecycle hooks to it.
+Here `node.lifecycle§ becomes handy has it will find the first virtual node return by the `renderClickCounter` function at runtime and attach the desired lifecycle hooks to it.
