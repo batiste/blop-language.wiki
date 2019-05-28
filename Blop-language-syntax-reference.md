@@ -274,6 +274,8 @@ def index(state) {
 Blop uses the snabbdom hooks https://github.com/snabbdom/snabbdom#hooks that allows you to deal
 with the lifecycle of your application.
 Those hooks can be attached to any virtual DOM node. However they cannot be attached to a component as those are just functions.
+To attache lifecycle elements events to component you should use [Component Lifecycle
+](https://github.com/batiste/blop-language/wiki/Components#component-lifecycle)
 
 ```javascript
 def FocusedInput(attributes, children) {
