@@ -76,10 +76,10 @@ Children passed down to a component as a second parameter will not have access i
 
 ## Component Lifecycle
 
-The `lifecycle` function a mount and an unmount hook
+The `lifecycle` function accept an object with a `mount` and an `unmount`
 Signature: `node.lifecycle({ mount: Function, unmount: Function })`
 
-Those hooks are called when a component is created and destroyed.
+Those hooks are called when a once when a component is created and once when it is destroyed.
 
 ```javascript
 def useWindowWidth(node) {
