@@ -76,71 +76,30 @@ Children passed down to a component as a second parameter will not have access i
 
 ## Component Lifecycle
 
-The `lifecycle` function offers a way for a component access [the lifecycle hooks of Snabbdom](https://github.com/snabbdom/snabbdom/#hooks). It has a similar effect to passing the `hooks` object to the first VDOM node of the Component.
+The `lifecycle` function a mount and an unmount hook
+Signature: `node.lifecycle({ mount: Function, unmount: Function })`
 
-Signature: `node.lifecycle({ init: Function (vnode), remove: Function (vnode, callback), ... })`
+Those hooks are called when a component is created and destroyed.
 
 ```javascript
-ClickCounter = (attributes, children, node) => {
-  { value as counter, setState, getState } = node.useState('counter', 0)
-  increase = () => {
-    // need to use getState here as counter value
-    // gets captured in increase and never changes
-    setState(getState() + 1)
-  }
+def useWindowWidth(node) {
+  { value as width, setState as setWidth } = node.useState('width', window.innerWidth)
+  handleResize = () => setWidth(window.innerWidth)
   node.lifecycle({
-    init: (vnode) => document.addEventListener('click', increase),
-    remove: (vnode, removeCallback) => {
-      document.removeEventListener('click', increase)
-      removeCallback()
+    mount: () => {
+      console.log('mount useWindowWidth')
+      window.addEventListener('resize', handleResize)
+    },
+    unmount: () => {
+      console.log('unmount useWindowWidth')
+      window.removeEventListener('resize', handleResize)
     }
   })
-  <p>counter</p>
+  return width
+}
+
+WidthReactive = (attributes, children, node) => {
+  width = useWindowWidth(node)
+  <p>width</p>
 }
 ```
-
-It could have also been written
-
-```javascript
-ClickCounter = (attributes, children, node) => {
-  { value as counter, setState, getState } = node.useState('counter', 0)
-  increase = () => {
-    // need to use getState here as counter value
-    // gets captured in increase and never changes
-    setState(getState() + 1)
-  }
-  hooks = {
-    init: (vnode) => document.addEventListener('click', increase),
-    remove: (vnode, removeCallback) => {
-      document.removeEventListener('click', increase)
-      removeCallback()
-    }
-  }
-  <p hooks>counter</p>
-}
-```
-
-Now imagine you don't have a hold on the a virtual DOM node because the rendering is delegated to another function
-
-```javascript
-renderClickCounter = (value) => <p>value</p>
-
-ClickCounter = (attributes, children, node) => {
-  { value as counter, setState, getState } = node.useState('counter', 0)
-  increase = () => {
-    // need to use getState here as counter value
-    // gets captured in increase and never changes
-    setState(getState() + 1)
-  }
-  node.lifecycle({
-    init: (vnode) => document.addEventListener('click', increase),
-    remove: (vnode, removeCallback) => {
-      document.removeEventListener('click', increase)
-      removeCallback()
-    }
-  })
-  return renderClickCounter(counter)
-}
-```
-
-Here `node.lifecycle§ becomes handy has it will find the first virtual node return by the `renderClickCounter` function at runtime and attach the desired lifecycle hooks to it.
