@@ -27,8 +27,8 @@ The `Input` function is recognised by Blop as a Component because its name is ca
 
 ## Component State
 
-If you need one this component to retain some internal you can store it globally, or by modifying one of its attributes.
-If you don't mind losing the state when the component is destroyed you can use the `setState` function:
+If you need one this component to retain some value you can store it globally, or by modifying one of its attributes.
+In the other hand, if the state is not meant to be stored long term and you don't mind losing it state when the component is destroyed then the `setState` function is what you need:
 
 Signature: `node.useState(name: string, initial: any): { value: any, setState: Function }`
 
