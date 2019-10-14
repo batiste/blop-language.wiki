@@ -76,24 +76,22 @@ Children passed down to a component as a second parameter will not have access i
 
 ## Component Lifecycle
 
-The `lifecycle` function accept an object with a `mount` and an `unmount`
-Signature: `node.lifecycle({ mount: Function, unmount: Function })`
+A component a `mount` and an `unmount` function that allow you to register callbacks. 
+Signature: `node.mount(Function); node.unmount(Function)`
 
-Those hooks are called when a once when a component is created and once when it is destroyed.
+Those callbacks are called when the component is created and when is destroyed.
 
 ```javascript
 def useWindowWidth(node) {
   { value as width, setState as setWidth } = node.useState('width', window.innerWidth)
   handleResize = () => setWidth(window.innerWidth)
-  node.lifecycle({
-    mount: () => {
-      console.log('mount useWindowWidth')
-      window.addEventListener('resize', handleResize)
-    },
-    unmount: () => {
-      console.log('unmount useWindowWidth')
-      window.removeEventListener('resize', handleResize)
-    }
+  node.mount(() => {
+    console.log('mount useWindowWidth')
+    window.addEventListener('resize', handleResize)
+  })
+  node.unmount(() => {
+    console.log('unmount useWindowWidth')
+    window.removeEventListener('resize', handleResize)
   })
   return width
 }
