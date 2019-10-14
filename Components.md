@@ -76,10 +76,10 @@ Children passed down to a component as a second parameter will not have access i
 
 ## Component Lifecycle
 
-A component a `mount` and an `unmount` function that allow you to register callbacks. 
-Signature: `node.mount(Function); node.unmount(Function)`
+A component has `mount` and an `unmount` method that allow you to register lifecycle callbacks. 
+Signature: `node.mount(Function)` and `node.unmount(Function)`
 
-Those callbacks are called when the component is created and when is destroyed.
+Those callbacks are called when the component is created (mount) and when is destroyed (unmount).
 
 ```javascript
 def useWindowWidth(node) {
