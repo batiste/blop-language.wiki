@@ -23,7 +23,7 @@ The `Input` function is recognised by Blop as a Component because its name is ca
 
  1. The 1st parameter is an object which properties are the attributes of the pseudo HTML element.
  2. The 2nd parameter is the list of children of this element (empty if the element is an orphan).
- 3. The 3rd parameter give access to certain runtime functions specific to this Component.
+ 3. The 3rd parameter is a Component instance. This is the Blop internal representation of this specific instance of your component.
 
 ## Component State
 
@@ -45,7 +45,7 @@ Counter = (attributes, children, node) => {
 }
 ```
 
-Blop runtime will store this state internally and will set it back up correctly next time the Component is called. Calling `setState` trigger a partial re-render of the Component itself.
+Blop runtime will store this state internally on the `node.state` attribute. Calling `setState` trigger a partial re-render of the Component itself.
 
 ## Component Context
 
