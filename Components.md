@@ -1,6 +1,6 @@
 ## What are Blop Components?
 
-Blop Components are simple can be either Function or Classes.
+Blop Components can be a simple Function or a Classe.
 
 ```javascript
 Input = (attributes, children, node) => {
@@ -19,7 +19,7 @@ LoginForm = (attributes, children, node) => {
 }
 ```
 
-The `Input` function is recognised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 3 parameters:
+In this example the `Input` function is recognised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 3 parameters:
 
  1. The 1st parameter is an object which properties are the attributes of the pseudo HTML element.
  2. The 2nd parameter is the list of children of this element (empty if the element is an orphan).
@@ -27,8 +27,9 @@ The `Input` function is recognised by Blop as a Component because its name is ca
 
 ## Component Class
 
-You can also directly extends the Component class provided by the Blop runtime. You are then expected 
-to define the `render` method.
+Behind the scene, Blop will create an instance of a Component class for every Component function. So if you want you can directly extends the Component class provided by the Blop runtime and use that instead of a function.
+
+The only thing are expected to do is to define the `render` method.
 
 ```javascript
 import { Component } from 'blop'
@@ -66,6 +67,8 @@ You can then simply instantiate the class using the same syntax than with the fu
 ```
 <MouseMouseTracker text="world" />
 ```
+
+As you can see, there is also 2 special methods: onMount and onUnmount which are both called when the component is first created and destroyed.
 
 ## Component State
 
