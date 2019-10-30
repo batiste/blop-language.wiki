@@ -28,13 +28,14 @@ The `Input` function is recognised by Blop as a Component because its name is ca
 ## Component Class
 
 You can also directly extends the Component class provided by the Blop runtime. You are then expected 
-to definer the `render` method.
+to define the `render` method.
 
 ```javascript
 import { Component } from 'blop'
 
 class MouseMouseTracker extends Component {
   def render() {
+    // you have direct access to attributes and children using `this`
     { text } = this.attributes
     <div>
       <p>'hello 'text''</p>
