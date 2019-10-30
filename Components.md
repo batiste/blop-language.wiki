@@ -1,6 +1,6 @@
 ## What are Blop Components?
 
-Blop Components are simple functions. Those functions can be used like pseudo HTML Element inside other functions:
+Blop Components are simple can be either Function or Classes.
 
 ```javascript
 Input = (attributes, children, node) => {
@@ -24,6 +24,47 @@ The `Input` function is recognised by Blop as a Component because its name is ca
  1. The 1st parameter is an object which properties are the attributes of the pseudo HTML element.
  2. The 2nd parameter is the list of children of this element (empty if the element is an orphan).
  3. The 3rd parameter is a Component instance. This is the Blop internal representation of this specific instance of your component.
+
+## Component Class
+
+You can also directly extends the Component class provided by the Blop runtime. You are then expected 
+to definer the `render` method.
+
+```javascript
+import { Component } from 'blop'
+
+class MouseMouseTracker extends Component {
+  def render() {
+    { text } = this.attributes
+    <div>
+      <p>'hello 'text''</p>
+      <p>JSON.stringify(this.pos)</p>
+    </div>
+  }
+
+  def mouseMove(e) {
+    // you can store state on your component
+    this.pos = { x: e.x, y: e.y }
+    // refresh will trigger the re-render of component (and its children)
+    this.refresh()
+  }
+
+  def onMount() {
+    this.mouseMoveHandler = (e) => this.mouseMove(e)
+    document.addEventListener('mousemove', this.mouseMoveHandler)
+  }
+
+  def onUnmount() {
+    document.removeEventListener('mousemove', this.mouseMoveHandler)
+  }
+}
+```
+
+You can then simply instantiate the class using the same syntax than with the function version of a component:
+
+```
+<MouseMouseTracker text="world" />
+```
 
 ## Component State
 
