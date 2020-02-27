@@ -70,31 +70,38 @@ You can then simply instantiate the class using the same syntax than with the fu
 
 As you can see, there is also 2 special methods: onMount and onUnmount which are both called when the component is first created and destroyed.
 
-### Component Class methods
+### Available Component Class methods
 
 ```javascript
-class Component {
+import { Component } from 'blop'
+
+class MyComponent extends Component {
+
+  render() {
+    // has to be defined by the user
+  }
+
+  refresh() {
+    // schedule a re-render of this component, and its children
+  }
  
+  onMount() {
+    // empty function, meant to be redefined if needed
+  }
+
   onUnmount() {
-    // empty function, meant to be redefined in you own class
+    // empty function, meant to be redefined if needed
   }
 
   useState(name, initialValue) {
     // state hook
   }
 
-  refresh() {
-    // trigger a re-render of the component
-  }
-
-  onMount() {
-    // empty function, meant to be redefined in you own class
-  }
-
   useContext(name, initialValue) {
     // context hook
   }
-}```
+}
+```
 
 ## Component State
 
