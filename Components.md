@@ -70,6 +70,32 @@ You can then simply instantiate the class using the same syntax than with the fu
 
 As you can see, there is also 2 special methods: onMount and onUnmount which are both called when the component is first created and destroyed.
 
+### Component Class methods
+
+```javascript
+class Component {
+ 
+  onUnmount() {
+    // empty function, meant to be redefined in you own class
+  }
+
+  useState(name, initialValue) {
+    // state hook
+  }
+
+  refresh() {
+    // trigger a re-render of the component
+  }
+
+  onMount() {
+    // empty function, meant to be redefined in you own class
+  }
+
+  useContext(name, initialValue) {
+    // context hook
+  }
+}```
+
 ## Component State
 
 If you need one this component to retain some value you can store it globally, or by modifying one of its attributes.
