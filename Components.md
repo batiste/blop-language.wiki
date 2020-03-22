@@ -22,7 +22,7 @@ LoginForm = (attributes, children, node) => {
 In this example the `Input` function is recognised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 3 parameters:
 
  1. The 1st parameter is an object which properties are the attributes of the pseudo HTML element.
- 2. The 2nd parameter is the list of children of this element (empty if the element is an orphan).
+ 2. The 2nd parameter is the list of children of this element (empty if no children exist).
  3. The 3rd parameter is a Component instance. This is the Blop internal representation of this specific instance of your component.
 
 ## Component Class
