@@ -76,8 +76,13 @@ As you can see, there is also 2 special methods: onMount and onUnmount which are
 import { Component } from 'blop'
 
 class MyComponent extends Component {
+  constructor(componentFunction, attributes, children, name) {
+    this.attributes = attributes || {};
+    this.children = children || [];
+    // ...
+   }
 
-  render() {
+  render(attributes, children, this) {
     // has to be defined by the user
   }
 
