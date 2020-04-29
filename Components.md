@@ -106,6 +106,10 @@ class MyComponent extends Component {
   useContext(name, initialValue) {
     // context hook
   }
+
+  onChange(attribute, callback) {
+    // call the callback when the attribute value has changed
+  }
 }
 ```
 
