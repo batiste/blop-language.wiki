@@ -1,5 +1,7 @@
 Welcome to the Blop language documentation wiki!
 
+<img src="/img/blop.png" width="120">
+
 * [Example project](https://batiste.info/blop/example/)
 * [Language syntax](https://github.com/batiste/blop-language/wiki/Blop-language-syntax-reference)
 * [Components](https://github.com/batiste/blop-language/wiki/Components)
