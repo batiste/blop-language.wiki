@@ -1,6 +1,7 @@
-Welcome to the Blop language documentation wiki!
 
 <img src="https://raw.githubusercontent.com/batiste/blop-language/master/img/blop.png" width="100">
+
+Welcome to the Blop language documentation wiki!
 
 * [Example project](https://batiste.info/blop/example/)
 * [Language syntax](https://github.com/batiste/blop-language/wiki/Blop-language-syntax-reference)
