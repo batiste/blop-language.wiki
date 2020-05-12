@@ -1,6 +1,6 @@
 ## What are Blop Components?
 
-Blop Components can be a simple Function or a Classe.
+Blop Components can be a Function or a Class.
 
 ```javascript
 Input = (attributes, children, node) => {
@@ -22,14 +22,14 @@ LoginForm = (attributes, children, node) => {
 In this example the `Input` function is recognised by Blop as a Component because its name is capitalised. Behind the scene Blop will call the `Input` function passing 3 parameters:
 
  1. The 1st parameter is an object which properties are the attributes of the pseudo HTML element.
- 2. The 2nd parameter is the list of children of this element (empty if no children exist).
- 3. The 3rd parameter is a Component instance. This is the Blop internal representation of this specific instance of your component.
+ 2. The 2nd parameter is an Array of the children of this element (empty if no children exist).
+ 3. The 3rd parameter is a Component instance. This is the Blop internal representation of the instance of your component.
 
 ## Component Class
 
 Behind the scene, Blop will create an instance of a Component class for every Component function. So if you want you can directly extends the Component class provided by the Blop runtime and use that instead of a function.
 
-The only thing are expected to do is to define the `render` method.
+The only that is necessary is to define the `render` method.
 
 ```javascript
 import { Component } from 'blop'
@@ -68,7 +68,7 @@ You can then simply instantiate the class using the same syntax than with the fu
 <MouseMouseTracker text="world" />
 ```
 
-As you can see, there is also 2 special methods: onMount and onUnmount which are both called when the component is first created and destroyed.
+As you can see, there is also 2 special methods: onMount and onUnmount which are both called when the component is first created and destroyed. Those are the 2 principal lifecyle hooks of Blop.
 
 ### Available Component Class methods
 
@@ -87,9 +87,7 @@ class MyComponent extends Component {
     // has to be defined by the user
   }
 
-  refresh() {
-    // schedule a re-render of this component, and its children
-  }
+  refresh() // schedule a re-render of this component, and its children
  
   onMount() {
     // empty function, meant to be redefined if needed
@@ -99,24 +97,20 @@ class MyComponent extends Component {
     // empty function, meant to be redefined if needed
   }
 
-  useState(name, initialValue) {
-    // state hook
-  }
+  useState(name, initialValue) // state hook
 
-  useContext(name, initialValue) {
-    // context hook
-  }
+  useContext(name, initialValue) // context hook
 
-  onChange(attribute, callback) {
-    // call the callback when the attribute value has changed
-  }
+  onChange(attribute, callback) // call the callback when an attribute value has changed
 }
 ```
 
 ## Component State
 
-If you need one this component to retain some value you can store it globally, or by modifying one of its attributes.
-In the other hand, if the state is not meant to be stored long term and you don't mind losing it state when the component is destroyed then the `setState` function is what you need:
+If you need a component to retain a value you can store it globally by passing the data through an attribute.
+
+If the state is not meant to be stored long term and you don't mind losing it state when the component is destroyed then you can use the `setState` function hook:
+
 
 Signature: `node.useState(name: string, initial: any): { value: any, setState: Function }`
 
