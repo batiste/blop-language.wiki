@@ -78,9 +78,7 @@ import { Component } from 'blop'
 class MyComponent extends Component {
   constructor(componentFunction, attributes, children, name) {
     super(...arguments)
-    this.attributes = attributes || {};
-    this.children = children || [];
-    // ...
+    // only if you wish to redefine the constructor
    }
 
   render(attributes, children, this) {
