@@ -29,7 +29,7 @@ In this example the `Input` function is recognised by Blop as a Component becaus
 
 Behind the scene, Blop will create an instance of a Component class for every Component function. So if you want you can directly extends the Component class provided by the Blop runtime and use that instead of a function.
 
-The only that is necessary is to define the `render` method.
+The only method that you need to provide is the `render` method.
 
 ```javascript
 import { Component } from 'blop'
