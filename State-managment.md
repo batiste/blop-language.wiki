@@ -27,3 +27,5 @@ proxiedState.$.listen((path) => {
   })
 })
 ```
+
+A more complete example containing [an infinite loop avoidance](https://github.com/batiste/blop-language/blob/master/example/client.blop)
