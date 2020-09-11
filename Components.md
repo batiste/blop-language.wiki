@@ -107,7 +107,7 @@ class MyComponent extends Component {
 
 If you need a component to retain a value you can store it globally by passing the data through an attribute.
 
-If the state is not meant to be stored long term and you don't mind losing it state when the component is destroyed then you can use the `setState` function hook:
+If the state is not meant to be stored long term and you don't mind losing the state when the component is destroyed then you can use the `setState` function hook:
 
 
 Signature: `node.useState(name: string, initial: any): { value: any, setState: Function }`
