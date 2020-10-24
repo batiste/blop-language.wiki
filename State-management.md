@@ -28,4 +28,23 @@ proxiedState.$.listen((path) => {
 })
 ```
 
+Then the state can be used like any other component parameter in your components:
+
+```javascript
+Index = (state) => {
+  async def fetchData(e) {
+    // you can read any data from the state without side effect
+    response = await fetch(state.fetchURL)
+    // when state is changed, a full re-render of the application is scheduled
+    state.dogs = response.dogs
+  }
+  <div>
+    <button class="btn" on={ click: fetchData() }>'Fetch data'</button>
+    for dogs in state.dogs {
+      <p>dog.breed</p>
+    }
+  </div>
+}
+```
+
 A more complete example containing [an infinite loop avoidance](https://github.com/batiste/blop-language/blob/master/example/client.blop)
