@@ -1,4 +1,4 @@
-# Routing
+# Configuration
 
 Here is how you can setup routing with Blop
 
@@ -39,12 +39,16 @@ def createRouter(state, global) {
 }
 ```
 
-Then the library can be used in your application setup
+## In app bootup
+
+Then the library can be used in your application setup, and liked to the proxied state
 
 ```javascript
 proxiedState = createState({ dogs: [] })
 router = createRouter(proxiedState, window)
 ```
+
+# Usage
 
 Then the router object will always be available on the state object trough the **$** attribute
 
