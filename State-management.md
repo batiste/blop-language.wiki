@@ -1,6 +1,6 @@
-Blop offers a small library to handle state management changes based on the Proxy API.
-This library is no way embedded in the run time, it is as external import that you can chose 
-to use or not.
+Blop offers a convenient small library to handle state management changes based on (the Proxy API)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy].
+This library is no way embedded in the run time. It is as external import so you can chose 
+to use it or anything else you might find more appropriate.
 
 A basic setup on the client would look like this:
 
