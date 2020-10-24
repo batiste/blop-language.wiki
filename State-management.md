@@ -28,7 +28,7 @@ proxiedState.$.listen((path) => {
 })
 ```
 
-Then the state can be used like any other component parameter in your components:
+Then the state can be used like any other parameter in your components:
 
 ```javascript
 Index = (state) => {
