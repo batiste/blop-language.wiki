@@ -2,7 +2,7 @@ Blop offers a convenient small library to handle state management changes based 
 This library is no way embedded in the run time. It is as external import so you can chose 
 to use it or anything else you might find more appropriate.
 
-A basic setup on the client would look like this:
+A basic setup for the browser build might look like this:
 
 ```javascript
 import { createState } from './state.blop'
