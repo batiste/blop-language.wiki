@@ -48,7 +48,7 @@ proxiedState = createState({ dogs: [] })
 router = createRouter(proxiedState, window)
 ```
 
-# Usage
+# Usage in components
 
 Then the router object will always be available on the state object trough the **$** attribute
 
