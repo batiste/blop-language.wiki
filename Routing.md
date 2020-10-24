@@ -5,7 +5,7 @@ Here is how you can setup routing with Blop
 ```javascript
 import { Router } from './lib/router.blop'
 
-async def indexHandler(_params, state) {
+def indexHandler(_params, state) {
   state.page = 'index'
   console.log('indexHandler called')
 }
