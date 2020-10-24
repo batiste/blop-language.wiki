@@ -6,7 +6,8 @@ A basic setup on the client would look like this:
 import { createState } from './state.blop'
 import { Index } from './index.blop'
 
-proxiedState = createState({ todoList: [] })
+// this create the state Proxy with some default data
+proxiedState = createState({ dogs: [] })
 
 // The render function for this application
 render = () => {
