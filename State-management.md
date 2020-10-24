@@ -47,4 +47,4 @@ Index = (state) => {
 }
 ```
 
-A more complete example containing [an infinite loop avoidance](https://github.com/batiste/blop-language/blob/master/example/client.blop)
+It should be clear at this point that assigning anything to the state inside of the normal rendering path of the component will create an infinite rendering loop. However this kind of mistake can be easily detected and the loop stopped. This is what is done in the complete example containing [an infinite loop avoidance mechanism](https://github.com/batiste/blop-language/blob/master/example/client.blop) that you probably want to setup for ease of development.
