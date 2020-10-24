@@ -1,4 +1,6 @@
 Blop offers a small library to handle state management changes based on the Proxy API.
+You are not forced to use this library and this library is no way embedded in the run time. It 
+is as external library that you can chose to use, or not depending of your needs.
 
 A basic setup on the client would look like this:
 
