@@ -12,16 +12,20 @@ proxiedState = createState({ dogs: [] })
 // The render function for this application
 render = () => {
   proxiedState.$.flush() // full re-render: we can flush all recorded state changes
-  tree = Index(proxiedState)
+  tree = Index(proxiedState) // Call our Index component, giving it the state as parameter
   console.log('Client renderer executed')
-  return tree
+  return tree // return the virtual DOM
 }
 
-// Boot up the app on the client
+// Boot up the app on the client, mount want a target DOM element and a render function.
+// Return a refresh function and an initialisation function
 { refresh, init } = mount(document.getElementById('app'), render)
+
+// this will call your render function, and fill up the target
+// DOM element with the result (any DOM existing inside the target will be lost)
 init()
 
-// listen to any state change, and refresh when that happens
+// listen to any state change, and call refresh when any change happens
 proxiedState.$.listen((path) => {
   refresh((time) => {
     if time > 50 => console.log(`Slow rendering time `time`ms triggered by `path``)
