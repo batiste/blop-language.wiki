@@ -1,6 +1,4 @@
-# Configuration
-
-Here is how you can setup routing with Blop
+Here is how you can configure your routing with Blop
 
 ```javascript
 import { Router } from './lib/router.blop'
