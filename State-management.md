@@ -5,6 +5,7 @@ to use it or anything else you might find more appropriate.
 A basic setup for the browser build might look like this:
 
 ```javascript
+// client.blop
 import { createState } from './state.blop'
 import { Index } from './index.blop'
 
@@ -38,6 +39,7 @@ proxiedState.$.listen((path) => {
 Then the state can be used like any other parameter in your components:
 
 ```javascript
+// index.blop
 Index = (state) => {
   async def fetchData(e) {
     // you can read any data from the state without side effect
