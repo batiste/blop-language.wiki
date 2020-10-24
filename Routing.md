@@ -5,6 +5,7 @@ Here is how you can setup routing with Blop
 ```javascript
 import { Router } from './lib/router.blop'
 
+// a simple handler that change the state
 def indexHandler(_params, state) {
   state.page = 'index'
   console.log('indexHandler called')
@@ -45,7 +46,7 @@ proxiedState = createState({ dogs: [] })
 router = createRouter(proxiedState, window)
 ```
 
-Then the router object will always be available within the magic **$** state attribute
+Then the router object will always be available on the state object trough the **$** attribute
 
 ```javascript
 def Links(state) {
