@@ -45,7 +45,7 @@ proxiedState = createState({ dogs: [] })
 router = createRouter(proxiedState, window)
 ```
 
-Then the router object will always be available within the magic state attribute
+Then the router object will always be available within the magic **$** state attribute
 
 ```javascript
 def Links(state) {
