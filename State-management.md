@@ -47,8 +47,9 @@ Index = (state) => {
     // when state is changed, a full re-render of the application is scheduled
     state.dogs = response.dogs
   }
+  state.anything = 1 // This will create an infinite rendering loop
   <div>
-    <button class="btn" on={ click: fetchData() }>'Fetch data'</button>
+    <button class="btn" on={ click: fetchData }>'Fetch data'</button>
     for dogs in state.dogs {
       <p>dog.breed</p>
     }
@@ -56,4 +57,4 @@ Index = (state) => {
 }
 ```
 
-It should be clear at this point that assigning anything to the state inside of the normal rendering path of the component will create an infinite rendering loop. However this kind of mistake can be easily detected and the loop stopped. This is what is done in the complete example containing [an infinite loop avoidance mechanism](https://github.com/batiste/blop-language/blob/master/example/client.blop) that you probably want to setup for ease of development.
+It should be clear at this point why changing the state within the rendering path of the component will create an infinite rendering loop. However this kind of mistake can be easily detected and the loop automatically stopped. This is what is done in the complete example containing [an infinite loop avoidance mechanism](https://github.com/batiste/blop-language/blob/master/example/client.blop) that you probably want to setup to detect and fix those errors easily.
