@@ -10,7 +10,7 @@ import { createState } from './state.blop'
 import { Index } from './index.blop'
 
 // this create the state Proxy with some default data
-proxiedState = createState({ dogs: [] })
+proxiedState = createState({ dogs: [], fetchURL: "https://api.com/dogs" })
 
 // The render function for this application
 render = () => {
