@@ -57,4 +57,6 @@ Index = (state) => {
 }
 ```
 
-It should be clear at this point why changing the state within the rendering path of the component will create an infinite rendering loop. However this kind of mistake can be easily detected and the loop automatically stopped. This is what is done in the complete example containing [an infinite loop avoidance mechanism](https://github.com/batiste/blop-language/blob/master/example/client.blop) that you probably want to setup to detect and fix those errors easily.
+It should be clear at this point why changing the state within the rendering path of the component will schedule a new rendering. This is because `proxiedState.$.listen` will be called and this will create a infinite loop.
+
+This kind of mistake can be easily detected and the loop automatically stopped. This is what is done in the complete example containing [an infinite loop avoidance mechanism](https://github.com/batiste/blop-language/blob/master/example/client.blop) that you probably want to setup to detect and fix those errors easily.
