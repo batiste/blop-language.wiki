@@ -182,3 +182,37 @@ WidthReactive = (attributes, children, node) => {
   <p>width</p>
 }
 ```
+
+## Reacting to attribute change
+
+When an attribute is changed blop will re-render a component, but the lifecycle hooks
+will not be called. If an attribute change should have a side effect like calling an
+API, you can use the `onChange` method. You will need to set it up a mount time:
+
+```javascript
+class FetchComponent extends Component {
+
+  def render() {
+    <div>
+      if this.list {
+        <ul>
+          for item in this.list {
+            <li>item.name</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  async def fetchData() {
+    response = await fetch(this.attributes.url, { signal })
+    this.list = (await response.json()).results
+    this.refresh()
+  }
+
+  def onMount() {
+    this.fetchData()
+    this.onChange('url', () => this.fetchData())
+  }
+}
+```
