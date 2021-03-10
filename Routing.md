@@ -39,7 +39,7 @@ def createRouter(state, global) {
 
 ## In app bootup
 
-Then the library can be used in your application setup, and liked to the proxied state
+Then the library can be used in your application setup, and linked to the proxied state
 
 ```javascript
 proxiedState = createState({ dogs: [] })
