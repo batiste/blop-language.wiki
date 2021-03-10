@@ -21,7 +21,7 @@ import 'express'
 
 ## Variables creation and assignment
 
-Variable are simply declared Python style. Variables are hoisted at the top of the current function or module scope and will all be compiled as `let` variables.
+Variable are simply declared Python style. Variables are hoisted at the top of the current block scope and will all be compiled as `let` variables.
 
 ```javascript
 index = 1
