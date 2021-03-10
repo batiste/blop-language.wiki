@@ -153,7 +153,7 @@ ContextHolder = (attributes, children, node) => {
 `useContext` allow you to pass values down the tree while still being segregated hierarchically.
 Changing a context value in a parent will trigger a re-render in the listening children components.
 
-Children passed down to a component as a second parameter will not have access its context. It is because those children are rendered/called in the parent Component before being passed down.
+Note: Children passed down to a component as a second parameter will not have access to its context. It is because those children are rendered/called first in the parent before being passed down.
 
 ## Component Lifecycle
 
