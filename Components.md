@@ -217,13 +217,13 @@ class FetchOnURLChangeComponent extends Component {
 }
 
 ChangeURLComponent = (attributes, children, node) => {
-  { value as counter, setState } = node.useState('counter', 0)
+  { value, setState } = node.useState('counter', 0)
   node.mount(() => {
     setInterval(() => setState(value + 1))
   })
 
   <div>
-    <FetchOnURLChangeComponent url="http://api.example.com?counter="counter""></FetchOnURLChangeComponent>
+    <FetchOnURLChangeComponent url="http://api.example.com?counter="value""></FetchOnURLChangeComponent>
   </div>
 }
 ```
