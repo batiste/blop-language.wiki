@@ -218,7 +218,7 @@ class FetchOnURLChangeComponent extends Component {
 
 ChangeURLComponent = (attributes, children, node) => {
   { value as counter, setState } = node.useState('counter', 0)
-  node.onMount(() => {
+  node.mount(() => {
     setInterval(() => setState(value + 1))
   })
 
