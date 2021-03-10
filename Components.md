@@ -190,7 +190,7 @@ will be called. If an attribute change should have a side effect like calling an
 API, you can use the `onChange` method. You will need to set it up a mount time like so:
 
 ```javascript
-class FetchComponent extends Component {
+class FetchOnURLChangeComponent extends Component {
 
   def render() {
     <div>
@@ -205,7 +205,7 @@ class FetchComponent extends Component {
   }
 
   async def fetchData() {
-    response = await fetch(this.attributes.url, { signal })
+    response = await fetch(this.attributes.url)
     this.list = (await response.json()).results
     this.refresh()
   }
@@ -214,5 +214,16 @@ class FetchComponent extends Component {
     this.fetchData()
     this.onChange('url', () => this.fetchData())
   }
+}
+
+ChangeURLComponent = (attributes, children, node) => {
+  { value as counter, setState } = node.useState('counter', 0)
+  node.onMount(() => {
+    setInterval(() => setState(value + 1))
+  })
+
+  <div>
+    <FetchOnURLChangeComponent url="http://api.example.com?counter="counter""></FetchOnURLChangeComponent>
+  </div>
 }
 ```
