@@ -46,9 +46,9 @@ class MouseMouseTracker extends Component {
 
   def mouseMove(e) {
     // you can store state on your component.
-    // Blop doesn't know this change will require a re-render so you will to do it manually.
+    // Blop doesn't know this change will require a re-render so you will need to do it manually.
     this.pos = { x: e.x, y: e.y }
-    // refresh will trigger the re-render of component (and its children)
+    // refresh will trigger the re-render of this component (and its children)
     this.refresh()
   }
 
