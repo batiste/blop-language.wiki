@@ -6,8 +6,10 @@ A basic setup for the browser build might look like this:
 
 ```javascript
 // client.blop
+import { mount } from 'blop'
 import { createState } from './state.blop'
 import { Index } from './index.blop'
+
 
 // this create the state Proxy with some default data
 proxiedState = createState({ dogs: [], fetchURL: "https://api.com/dogs" })
