@@ -27,7 +27,7 @@ In this example the `Input` function is recognised by Blop as a Component becaus
 
 ## Component Class
 
-Behind the scene, Blop will create an instance of a Component class for every Component function. You can directly extends this Component class provided from the Blop runtime and use that instead of a function.
+Behind the scene, Blop will create an instance of a Component class for every Component function call. You can directly extends this Component class provided from the Blop runtime and use that instead of a function.
 
 The only method that you need to provide is the `render` method.
 
